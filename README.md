@@ -4,6 +4,8 @@
 
 A simple ESP8266-based device with two illuminated buttons (AM/PM) that light up at scheduled times to remind you to take your medication or feed your pet.
 
+There is also a [one-button version](#one-button-version-max-minder) for a once-a-day reminder.
+
 ## Problem
 
 "Did I take my pill this morning?" Or: "Did anyone feed Fido, or did three people feed Fido?"
