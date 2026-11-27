@@ -163,6 +163,39 @@ The device will restart in setup mode.
 - Check your router's connected devices list
 - Or watch Serial Monitor during boot
 
+## One-Button Version (Max Minder)
+
+`max-minder/max-minder.ino` is a single-button variant for a once-a-day pill. Same board, same setup steps, one arcade button in any project box.
+
+### Wiring
+
+```
+Wemos D1 Mini:
+  D5     ← button switch (other side to GND)
+  D2     → button LED+ (LED- to GND)
+```
+
+If yours is wired differently, change `BUTTON_PIN` and `LED_PIN` at the top of the sketch.
+
+### What the light means
+
+| Light | Meaning |
+|-------|---------|
+| Off | Cleared since the last reminder |
+| Steady | Pill due |
+| Flash-flash, pause | Missed: the next reminder time came and it still was not cleared |
+| Slow even blink | Connecting to WiFi, or in WiFi setup mode |
+
+- The first press while lit clears the reminder. Later presses just toggle the light, as a button/LED test, and switch it back off after a minute.
+- An uncleared reminder stays lit overnight until it is pressed.
+- The last clear time is saved to flash, so a power cut does not relight or lose it.
+- Daylight saving is automatic. Pick the timezone by name on the web page.
+
+### Setup differences
+
+- Web page: **http://max-minder.local**
+- WiFi setup: hold the button for 10 seconds, or hold it while plugging in. The setup network is still called "Minder-Setup".
+
 ## License
 
 Do whatever you want with this. No warranty, no liability.
