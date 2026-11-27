@@ -89,25 +89,35 @@ Wemos D1 Mini:
 
 Download from https://www.arduino.cc/en/software
 
+These steps are for Arduino IDE 2.x.
+
 ### 2. Add ESP8266 Board Support
 
-In Arduino IDE:
-- Go to File → Preferences
-- Add to "Additional Board Manager URLs": `http://arduino.esp8266.com/stable/package_esp8266com_index.json`
-- Go to Tools → Board → Board Manager
-- Search "ESP8266" and install
+- Open the settings window:
+  - **macOS:** Arduino IDE → Settings… (or ⌘,)
+  - **Windows / Linux:** File → Preferences (or Ctrl+,)
+- Add to "Additional boards manager URLs": `http://arduino.esp8266.com/stable/package_esp8266com_index.json`
+- Click OK
+- Open the Boards Manager (second icon in the left sidebar, or Tools → Board → Boards Manager)
+- Search "esp8266" and install "esp8266 by ESP8266 Community"
 
 ### 3. Install Required Libraries
 
-In Arduino IDE, go to Sketch → Include Library → Manage Libraries:
+- Open the Library Manager (third icon in the left sidebar, or Sketch → Include Library → Manage Libraries)
 - Search and install "WiFiManager" by tzapu
 
 ### 4. Upload the Code
 
 - Open `minder/minder.ino`
-- Select Tools → Board → "LOLIN(WEMOS) D1 R2 & mini"
-- Select your serial port
-- Click Upload
+- Plug the D1 Mini into your computer with a USB cable
+- Select Tools → Board → esp8266 → "LOLIN(WEMOS) D1 R2 & mini"
+- Select the serial port under Tools → Port
+  - **macOS:** looks like `/dev/cu.usbserial-XXXX` or `/dev/cu.wchusbserialXXXX`
+  - **Windows:** looks like `COM3`
+  - **Linux:** looks like `/dev/ttyUSB0`
+- Click Upload (the arrow button)
+
+**No port listed?** Most often it is a charge-only USB cable — try one you know carries data. The D1 Mini uses a CH340 USB-serial chip; recent macOS, Windows and Linux recognise it without a driver, but older systems may need the CH340 driver installed.
 
 ## First Time Setup
 
